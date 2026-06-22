@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# dbt
+transform/target/
+transform/dbt_packages/
+transform/logs/
+transform/package-lock.yml
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
