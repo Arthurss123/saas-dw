@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: oltp
+    description: "Tabelas OLTP do SaaS"
+    schema: public
+    tables:
+      - name: customers
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: email
+            tests: [unique, not_null]
+      - name: products
+        columns:
+          - name: id
+            tests: [unique, not_null]
+      - name: subscriptions
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: customer_id
+            tests: [not_null]
+          - name: product_id
+            tests: [not_null]

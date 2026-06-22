@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  dw:
+    image: postgres:15
+    container_name: saas_dw
+    environment:
+      POSTGRES_DB: saas_dw
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - dw_data:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  dw_data:

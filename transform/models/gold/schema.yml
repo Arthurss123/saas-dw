@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimensao de clientes com segmento de mercado"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: dim_products
+    description: "Dimensao de produtos com classificacao de ticket"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: fct_subscriptions
+    description: "Fato central com MRR, ARR e dimensoes"
+    columns:
+      - name: subscription_id
+        tests: [unique, not_null]
+
+  - name: mart_mrr
+    description: "MRR mensal agregado por plano"

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_customers
+    description: "Clientes limpos e padronizados"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [unique, not_null]
+      - name: plan_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['free', 'starter', 'pro', 'enterprise']
+
+  - name: int_products
+    description: "Produtos com desconto anual calculado"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: int_subscriptions
+    description: "Assinaturas com duracao e flag de churn"
+    columns:
+      - name: subscription_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'churned', 'trial', 'paused']
+      - name: billing_cycle
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly', 'annual']
